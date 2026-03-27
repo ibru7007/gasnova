@@ -16,6 +16,11 @@ const Register = () => {
         setError('');
         setSuccess('');
 
+        if (formData.password.length < 8) {
+            setError('Password must be at least 8 characters');
+            return;
+        }
+
         if (formData.password !== formData.confirmPassword) {
             setError('Passwords do not match');
             return;
@@ -74,8 +79,8 @@ const Register = () => {
                     </div>
                     <div className="input-group">
                         <label className="input-label">Password</label>
-                        <input type="password" name="password" className="input-field" placeholder="Min. 6 characters"
-                            value={formData.password} onChange={handleChange} required minLength={6} />
+                        <input type="password" name="password" className="input-field" placeholder="Min. 8 characters"
+                            value={formData.password} onChange={handleChange} required minLength={8} />
                     </div>
                     <div className="input-group">
                         <label className="input-label">Confirm Password</label>

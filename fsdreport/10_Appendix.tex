@@ -1,0 +1,80 @@
+\chapter{APPENDIX}
+
+\section{Minimum Software Requirements}
+\medskip
+\textbf{Operating System}: Windows 10/11, macOS (10.15 or later), or Linux (Ubuntu 20.04 or later)
+\\\\
+\textbf{Node.js}: Version 18.x or later (includes npm package manager)
+\\\\
+\textbf{Web Browser}: Google Chrome (v100+), Mozilla Firefox (v100+), Microsoft Edge (v100+), or Safari (v15+)
+\\\\
+\textbf{Code Editor}: Visual Studio Code (recommended), WebStorm, or any modern text editor with JavaScript support
+\\\\
+\textbf{Git}: Version 2.30 or later for version control
+\\\\
+\textbf{MongoDB Atlas Account}: Free tier account for cloud-hosted database access
+
+\section{Minimum Hardware Requirements}
+\textbf{Processor}: Intel Core i3 (or AMD equivalent) or higher for efficient development and local server execution.
+\\\\
+\textbf{RAM}: 4 GB minimum (8 GB recommended for running frontend and backend servers simultaneously)
+\\\\
+\textbf{Storage}: 500 MB free space for project files, dependencies, and development tools
+\\\\
+\textbf{Display}: 1280x720 resolution or higher for comfortable development and testing
+\\\\
+\textbf{Input Devices}: Keyboard and mouse for development and application interaction
+\\\\
+\textbf{Network Connectivity}: A stable internet connection is required for MongoDB Atlas database access, npm package installation, and API communication between frontend and backend.
+\\\\
+
+\section{Dependencies and Packages}
+\subsection{Backend Dependencies}
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|p{3.5cm}|p{2cm}|p{6cm}|}
+        \hline
+        \textbf{Package} & \textbf{Version} & \textbf{Purpose} \\
+        \hline
+        express & 4.18.2 & Web framework for building RESTful APIs \\
+        \hline
+        mongoose & 8.1.1 & MongoDB ODM for schema definition and data modeling \\
+        \hline
+        bcryptjs & 2.4.3 & Password hashing and comparison \\
+        \hline
+        jsonwebtoken & 9.0.2 & JWT token generation and verification \\
+        \hline
+        cors & 2.8.5 & Cross-Origin Resource Sharing middleware \\
+        \hline
+        dotenv & 16.4.5 & Environment variable management \\
+        \hline
+        nodemon & 3.0.3 & Development server with auto-restart on file changes \\
+        \hline
+    \end{tabular}
+    \caption{Backend npm Packages}
+    \label{tab:backend_deps}
+\end{table}
+
+\subsection{Frontend Dependencies}
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|p{3.5cm}|p{6cm}|}
+        \hline
+        \textbf{Package} & \textbf{Purpose} \\
+        \hline
+        react & Core UI library for building component-based interfaces \\
+        \hline
+        react-dom & DOM rendering for React components \\
+        \hline
+        react-router-dom & Client-side routing and navigation \\
+        \hline
+        lucide-react & Icon library for UI elements \\
+        \hline
+        vite & Build tool and development server \\
+        \hline
+    \end{tabular}
+    \caption{Frontend npm Packages}
+    \label{tab:frontend_deps}
+\end{table}

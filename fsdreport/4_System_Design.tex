@@ -1,0 +1,539 @@
+\chapter{SYSTEM DESIGN }
+
+ \section{Use case model}
+\begin{figure}[H]
+    \centering
+\begin{tikzpicture}[
+    usecase/.style={
+        ellipse, draw, fill=blue!5, minimum width=3.2cm, minimum height=1cm, 
+        text centered, font=\small, inner sep=2pt
+    },
+    line/.style={thin}
+]
+
+% System boundary
+\draw[thick, rounded corners] (2.2,-0.5) rectangle (10.8,-13.5);
+\node[font=\large\bfseries] at (6.5,-0.2) {GasNova System};
+
+% User stick figure
+\draw[thick] (0,-3.5) circle (0.3cm);          % Head
+\draw[thick] (0,-3.8) -- (0,-4.8);             % Body
+\draw[thick] (0,-4.1) -- (-0.4,-4.5);          % Left arm
+\draw[thick] (0,-4.1) -- (0.4,-4.5);           % Right arm
+\draw[thick] (0,-4.8) -- (-0.3,-5.5);          % Left leg
+\draw[thick] (0,-4.8) -- (0.3,-5.5);           % Right leg
+\node[font=\small\bfseries] at (0,-5.9) {User};
+
+% Admin stick figure
+\draw[thick] (13,-3.5) circle (0.3cm);         % Head
+\draw[thick] (13,-3.8) -- (13,-4.8);           % Body
+\draw[thick] (13,-4.1) -- (12.6,-4.5);         % Left arm
+\draw[thick] (13,-4.1) -- (13.4,-4.5);         % Right arm
+\draw[thick] (13,-4.8) -- (12.7,-5.5);         % Left leg
+\draw[thick] (13,-4.8) -- (13.3,-5.5);         % Right leg
+\node[font=\small\bfseries] at (13,-5.9) {Admin};
+
+% User Use Cases
+\node[usecase] (register) at (5, -1.2) {Register};
+\node[usecase] (login) at (5, -2.5) {Login};
+\node[usecase] (book) at (5, -3.8) {Book Cylinder};
+\node[usecase] (track) at (5, -5.1) {Track Booking};
+\node[usecase] (history) at (5, -6.4) {View History};
+\node[usecase] (complaint) at (5, -7.7) {Register Complaint};
+\node[usecase] (distributor) at (5, -9) {Find Distributor};
+\node[usecase] (profile) at (5, -10.3) {Manage Profile};
+
+% Admin Use Cases
+\node[usecase] (manageUsers) at (8.5, -2.5) {Manage Users};
+\node[usecase] (manageProducts) at (8.5, -5.1) {Manage Products};
+\node[usecase] (manageDist) at (8.5, -7.7) {Manage Distributors};
+\node[usecase] (manageComplaints) at (8.5, -10.3) {Manage Complaints};
+\node[usecase] (updateBooking) at (8.5, -12.8) {Update Booking Status};
+
+% User connections (from right side of stick figure body)
+\draw[line] (0.4,-4.3) -- (register.west);
+\draw[line] (0.4,-4.3) -- (login.west);
+\draw[line] (0.4,-4.3) -- (book.west);
+\draw[line] (0.4,-4.3) -- (track.west);
+\draw[line] (0.4,-4.3) -- (history.west);
+\draw[line] (0.4,-4.3) -- (complaint.west);
+\draw[line] (0.4,-4.3) -- (distributor.west);
+\draw[line] (0.4,-4.3) -- (profile.west);
+
+% Admin connections (from left side of stick figure body)
+\draw[line] (12.6,-4.3) -- (login.east);
+\draw[line] (12.6,-4.3) -- (manageUsers.east);
+\draw[line] (12.6,-4.3) -- (manageProducts.east);
+\draw[line] (12.6,-4.3) -- (manageDist.east);
+\draw[line] (12.6,-4.3) -- (manageComplaints.east);
+\draw[line] (12.6,-4.3) -- (updateBooking.east);
+
+\end{tikzpicture}
+    \caption{Use Case Diagram}
+    \label{fig:use_case}
+\end{figure}
+\noindent
+The use case diagram illustrates the interactions between the two primary actors (User and Admin) and the GasNova system. Users can register, log in, book cylinders, track bookings, view booking history, register complaints, find distributors, and manage their profile. Administrators share the login functionality and additionally have access to management modules for users, products, distributors, complaints, and booking status updates.
+
+\newpage
+\section{Sequence Diagram}
+\subsection{Booking Process}
+\begin{figure}[H]
+    \centering
+\begin{tikzpicture}[
+    font=\small,
+    lifeline/.style={dashed, thin},
+    msg/.style={-{Stealth[length=2mm]}, thin},
+    rmsg/.style={-{Stealth[length=2mm]}, thin, dashed},
+    actor/.style={rectangle, draw, fill=gray!15, minimum width=2cm, minimum height=0.7cm, text centered, font=\small\bfseries},
+    phase/.style={rectangle, draw, fill=black!80, text=white, minimum width=6cm, minimum height=0.5cm, text centered, font=\small\bfseries}
+]
+
+% Actors
+\node[actor] (user) at (0,0) {User};
+\node[actor] (react) at (4,0) {React Frontend};
+\node[actor] (api) at (8,0) {Express API};
+\node[actor] (db) at (12,0) {MongoDB};
+
+% Lifelines
+\draw[lifeline] (0,-0.35) -- (0,-16);
+\draw[lifeline] (4,-0.35) -- (4,-16);
+\draw[lifeline] (8,-0.35) -- (8,-16);
+\draw[lifeline] (12,-0.35) -- (12,-16);
+
+% Phase 1: Authentication
+\node[phase] at (6,-1) {Phase 1: Authentication};
+\draw[msg] (0,-1.8) -- node[above, font=\tiny] {1. Enter Credentials} (4,-1.8);
+\draw[msg] (4,-2.4) -- node[above, font=\tiny] {2. POST /api/login} (8,-2.4);
+\draw[msg] (8,-3) -- node[above, font=\tiny] {3. Verify User} (12,-3);
+\draw[rmsg] (12,-3.5) -- node[above, font=\tiny] {4. User Data} (8,-3.5);
+\draw[rmsg] (8,-4) -- node[above, font=\tiny] {5. JWT Token + User} (4,-4);
+\draw[rmsg] (4,-4.5) -- node[above, font=\tiny] {6. Redirect to Dashboard} (0,-4.5);
+
+% Phase 2: Booking
+\node[phase] at (6,-5.2) {Phase 2: Cylinder Booking};
+\draw[msg] (0,-6) -- node[above, font=\tiny] {7. Select Product \& Address} (4,-6);
+\draw[msg] (4,-6.6) -- node[above, font=\tiny] {8. GET /api/products} (8,-6.6);
+\draw[msg] (8,-7.2) -- node[above, font=\tiny] {9. Query Products} (12,-7.2);
+\draw[rmsg] (12,-7.7) -- node[above, font=\tiny] {10. Product List} (8,-7.7);
+\draw[rmsg] (8,-8.2) -- node[above, font=\tiny] {11. Display Products} (4,-8.2);
+\draw[msg] (0,-8.8) -- node[above, font=\tiny] {12. Choose Date \& Confirm} (4,-8.8);
+\draw[msg] (4,-9.4) -- node[above, font=\tiny] {13. POST /api/bookings} (8,-9.4);
+\draw[msg] (8,-10) -- node[above, font=\tiny] {14. Validate Date} (8,-10);
+\draw[msg] (8,-10.5) -- node[above, font=\tiny] {15. Save Booking} (12,-10.5);
+\draw[rmsg] (12,-11) -- node[above, font=\tiny] {16. Booking + RefID} (8,-11);
+\draw[rmsg] (8,-11.5) -- node[above, font=\tiny] {17. Success Response} (4,-11.5);
+\draw[rmsg] (4,-12) -- node[above, font=\tiny] {18. Show Reference ID} (0,-12);
+
+% Phase 3: Tracking
+\node[phase] at (6,-12.8) {Phase 3: Booking Tracking};
+\draw[msg] (0,-13.5) -- node[above, font=\tiny] {19. Enter Reference ID} (4,-13.5);
+\draw[msg] (4,-14) -- node[above, font=\tiny] {20. GET /api/bookings/search/:refId} (8,-14);
+\draw[msg] (8,-14.5) -- node[above, font=\tiny] {21. Find Booking} (12,-14.5);
+\draw[rmsg] (12,-15) -- node[above, font=\tiny] {22. Booking Details} (8,-15);
+\draw[rmsg] (8,-15.5) -- node[above, font=\tiny] {23. Display Status} (4,-15.5);
+
+\end{tikzpicture}
+    \caption{Sequence Diagram -- Booking Process}
+    \label{fig:sequence_booking}
+\end{figure}
+\noindent
+This sequence diagram illustrates the complete booking workflow in GasNova across three phases. In Phase 1 (Authentication), the user submits login credentials, which are verified against MongoDB, and a JWT token is returned. In Phase 2 (Cylinder Booking), the user selects a product and delivery date, the API validates the date, saves the booking to the database, and returns a unique reference ID. In Phase 3 (Booking Tracking), the user enters the reference ID to retrieve and view the booking status.
+
+\newpage
+\section{Class Diagram}
+\begin{figure}[H]
+    \centering
+\begin{tikzpicture}[
+    font=\small,
+    class/.style={rectangle, draw, fill=white, minimum width=4.2cm, inner sep=0pt},
+    classname/.style={rectangle, draw, fill=gray!20, minimum width=4.2cm, minimum height=0.6cm, text centered, font=\small\bfseries},
+    attrs/.style={rectangle, draw, minimum width=4.2cm, text width=3.8cm, font=\tiny, inner sep=3pt, align=left},
+    methods/.style={rectangle, draw, minimum width=4.2cm, text width=3.8cm, font=\tiny, inner sep=3pt, align=left},
+    rel/.style={-{Stealth[length=2mm]}, thin},
+    diamond/.style={-{Diamond[length=3mm, open]}, thin}
+]
+
+% User class
+\node[classname] (username) at (0,0) {User};
+\node[attrs, below=0pt of username] (userattr) {
++String name\\
++String username\\
++String email\\
++String password\\
++String role
+};
+\node[methods, below=0pt of userattr] (usermeth) {
++register()\\
++login()\\
++matchPassword()
+};
+
+% Booking class
+\node[classname] (bookname) at (5.5,1) {Booking};
+\node[attrs, below=0pt of bookname] (bookattr) {
++ObjectId user\\
++String productName\\
++Number amount\\
++String address\\
++Date deliveryDate\\
++String status\\
++String refId
+};
+\node[methods, below=0pt of bookattr] (bookmeth) {
++createBooking()\\
++updateStatus()\\
++searchByRefId()
+};
+
+% Complaint class
+\node[classname] (compname) at (5.5,-4.5) {Complaint};
+\node[attrs, below=0pt of compname] (compattr) {
++ObjectId user\\
++String subject\\
++String description\\
++String status\\
++String resolution
+};
+\node[methods, below=0pt of compattr] (compmeth) {
++submitComplaint()\\
++resolveComplaint()
+};
+
+% Product class
+\node[classname] (prodname) at (11,1) {Product};
+\node[attrs, below=0pt of prodname] (prodattr) {
++String name\\
++Number price\\
++String weight\\
++String type\\
++Number stock\\
++Boolean isAvailable
+};
+\node[methods, below=0pt of prodattr] (prodmeth) {
++addProduct()\\
++updateProduct()\\
++deleteProduct()
+};
+
+% Distributor class
+\node[classname] (distname) at (11,-4.5) {Distributor};
+\node[attrs, below=0pt of distname] (distattr) {
++String name\\
++String area\\
++String contact\\
++String address
+};
+\node[methods, below=0pt of distattr] (distmeth) {
++addDistributor()\\
++updateDistributor()\\
++deleteDistributor()
+};
+
+% Relationships
+\draw[rel] (userattr.east) ++(0,0.2) -- node[above, font=\tiny] {1..*} (bookattr.west |- userattr.east) node[above left, font=\tiny] {places};
+\draw[rel] (userattr.east) ++(0,-0.5) -- (compattr.west |- userattr.east) ++(0,-0.7) node[above left, font=\tiny] {files} node[above, font=\tiny, xshift=-1cm] {1..*};
+
+% Labels
+\node[font=\tiny] at (2.7,0.6) {1};
+\node[font=\tiny] at (2.7,-1.2) {1};
+
+\end{tikzpicture}
+    \caption{Class Diagram}
+    \label{fig:class_diagram}
+\end{figure}
+\noindent
+The class diagram represents the five main data models in GasNova and their relationships. The \textbf{User} class contains authentication attributes and methods. \textbf{Booking} and \textbf{Complaint} classes have a many-to-one relationship with User (a user can place multiple bookings and file multiple complaints). \textbf{Product} and \textbf{Distributor} are independent classes managed by administrators, with full CRUD operations.
+
+ \section{Activity Diagram}
+ \subsection{Booking Process}
+\begin{figure}[H]
+    \centering
+\begin{tikzpicture}[
+    node distance=1.4cm,
+    startstop/.style={circle, draw, fill=black, minimum size=0.6cm},
+    process/.style={rectangle, draw, rounded corners, fill=blue!10, minimum width=3.5cm, minimum height=0.8cm, text centered, font=\small},
+    decision/.style={diamond, draw, fill=yellow!15, minimum width=2cm, minimum height=1cm, text centered, font=\small, aspect=2},
+    arrow/.style={-{Stealth[length=2.5mm]}, thick}
+]
+
+\node[startstop] (start) {};
+\node[process, below of=start] (login) {User Logs In};
+\node[process, below of=login] (browse) {Browse Products};
+\node[process, below of=browse] (select) {Select Product};
+\node[process, below of=select] (address) {Select Delivery Address};
+\node[process, below of=address] (date) {Choose Delivery Date};
+\node[decision, below of=date, yshift=-0.5cm] (valid) {Date Valid?};
+\node[process, right of=valid, xshift=3.5cm] (error) {Show Error Message};
+\node[process, below of=valid, yshift=-0.5cm] (confirm) {Confirm Booking};
+\node[process, below of=confirm] (save) {Save to Database};
+\node[process, below of=save] (refid) {Generate Reference ID};
+\node[process, below of=refid] (success) {Show Success Message};
+\node[startstop, below of=success] (end) {};
+
+\draw[arrow] (start) -- (login);
+\draw[arrow] (login) -- (browse);
+\draw[arrow] (browse) -- (select);
+\draw[arrow] (select) -- (address);
+\draw[arrow] (address) -- (date);
+\draw[arrow] (date) -- (valid);
+\draw[arrow] (valid) -- node[left] {Yes} (confirm);
+\draw[arrow] (valid) -- node[above] {No} (error);
+\draw[arrow] (error) |- (date);
+\draw[arrow] (confirm) -- (save);
+\draw[arrow] (save) -- (refid);
+\draw[arrow] (refid) -- (success);
+\draw[arrow] (success) -- (end);
+
+\end{tikzpicture}
+    \caption{Activity Diagram -- Booking Process}
+    \label{fig:activity_booking}
+\end{figure}
+\noindent
+This activity diagram represents the LPG cylinder booking workflow in GasNova. The user logs in, browses available products, selects a product and delivery address, and chooses a delivery date. The system validates the delivery date (must be within 4 days from today). If the date is invalid, an error message is shown and the user must reselect. Upon valid input, the booking is confirmed, saved to the database, a unique reference ID is generated, and a success message is displayed.
+
+\subsection{Complaint Resolution}
+\begin{figure}[H]
+    \centering
+\begin{tikzpicture}[
+    node distance=1.4cm,
+    startstop/.style={circle, draw, fill=black, minimum size=0.6cm},
+    process/.style={rectangle, draw, rounded corners, fill=blue!10, minimum width=3.5cm, minimum height=0.8cm, text centered, font=\small},
+    decision/.style={diamond, draw, fill=yellow!15, minimum width=2cm, minimum height=1cm, text centered, font=\small, aspect=2},
+    arrow/.style={-{Stealth[length=2.5mm]}, thick}
+]
+
+\node[startstop] (start) {};
+\node[process, below of=start] (submit) {User Submits Complaint};
+\node[process, below of=submit] (pending) {Status: Pending};
+\node[process, below of=pending] (review) {Admin Reviews Complaint};
+\node[process, below of=review] (progress) {Status: In Progress};
+\node[process, below of=progress] (resolve) {Admin Provides Resolution};
+\node[process, below of=resolve] (resolved) {Status: Resolved};
+\node[startstop, below of=resolved] (end) {};
+
+\draw[arrow] (start) -- (submit);
+\draw[arrow] (submit) -- (pending);
+\draw[arrow] (pending) -- (review);
+\draw[arrow] (review) -- (progress);
+\draw[arrow] (progress) -- (resolve);
+\draw[arrow] (resolve) -- (resolved);
+\draw[arrow] (resolved) -- (end);
+
+\end{tikzpicture}
+    \caption{Activity Diagram -- Complaint Resolution}
+    \label{fig:activity_complaint}
+\end{figure}
+\noindent
+This activity diagram illustrates the complaint resolution workflow. A user submits a complaint, which is initially assigned ``Pending'' status. An administrator reviews the complaint, updates its status to ``In Progress,'' and eventually provides a resolution, changing the status to ``Resolved.''
+
+ \section{Project Design}
+ Project design encompasses the overall architecture, data models, and user interface design of the web application. GasNova follows a three-tier architecture: the presentation layer (React.js frontend), the application layer (Express.js REST API), and the data layer (MongoDB Atlas). This separation of concerns ensures modularity, maintainability, and scalability.\\\\
+ The frontend is organized into reusable React components, with pages for each major feature (Login, Register, Dashboard, Book Cylinder, Booking History, Track Booking, Complaint, Distributor Locator, Profile, and Admin panels). Protected routes ensure that only authenticated users with the appropriate role can access specific pages.\\\\
+ The backend follows RESTful API design principles, with separate route files for each resource (auth, bookings, complaints, distributors, products, users). Mongoose models define the schema for each MongoDB collection, ensuring data consistency and validation.
+
+ \subsection{UI Design}
+\noindent
+The GasNova user interface is designed with a modern, responsive aesthetic inspired by banking applications. Key design features include:
+\begin{itemize}
+    \item \textbf{Dark Theme:} A dark color scheme with an orange primary accent color (\texttt{\#ff6b2b}) provides a professional and visually appealing look.
+    \item \textbf{Card-Based Layout:} Content is organized into card components with subtle borders, rounded corners, and hover effects for a clean and organized presentation.
+    \item \textbf{Responsive Design:} The layout adapts to different screen sizes using flexible CSS grid and flexbox layouts, ensuring usability on desktop and mobile devices.
+    \item \textbf{Navigation Bar:} A persistent top navigation bar provides quick access to major sections, with role-based menu items that adjust based on the logged-in user's role.
+    \item \textbf{User Dashboard:} Features a hero section with a personalized greeting, a ``Book Now'' call-to-action button, and a grid of service cards (Book Cylinder, Booking History, Track Booking, Register Complaint, Distributor Locator, My Profile).
+    \item \textbf{Admin Dashboard:} Displays management module cards (User Management, Product Management, Distributor Management, Complaint Management) with descriptive icons and labels.
+    \item \textbf{Form Design:} Input fields, dropdowns, and date pickers follow a consistent design language with labels, validation feedback, and disabled states.
+    \item \textbf{Booking Success:} A confirmation screen with a green checkmark icon, the unique reference ID displayed prominently, and navigation links to history and dashboard.
+\end{itemize}
+
+\noindent
+The following screenshots illustrate the key pages of the GasNova user interface:
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{website/login.png}
+    \caption{Login Page}
+    \label{fig:ui_login}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{website/register.png}
+    \caption{Registration Page}
+    \label{fig:ui_register}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{website/dashboard.png}
+    \caption{User Dashboard}
+    \label{fig:ui_dashboard}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{website/book_cylinder.png}
+    \caption{Book Cylinder Page}
+    \label{fig:ui_book}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{website/history.png}
+    \caption{Booking History Page}
+    \label{fig:ui_history}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{website/complaint.png}
+    \caption{Complaint Registration Page}
+    \label{fig:ui_complaint}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{website/distributors.png}
+    \caption{Distributor Locator Page}
+    \label{fig:ui_distributors}
+\end{figure}
+\subsection{Data Model Design}
+The data model for GasNova is based on five MongoDB collections, each defined by a Mongoose schema:
+\begin{enumerate}
+    \item \textbf{User Collection:} Stores user account information including name, username (unique, lowercase), email (unique), password (bcrypt hashed), role (``user'' or ``admin''), and timestamps. A pre-save hook automatically hashes the password before storage.
+    \item \textbf{Booking Collection:} Stores booking records with references to the User collection (ObjectId), product name, amount, delivery address, delivery date, status (Booked/Dispatched/Delivered/Cancelled), booking date, unique reference ID, and timestamps.
+    \item \textbf{Complaint Collection:} Stores customer complaints with references to the User collection (ObjectId), subject, description, status (Pending/In Progress/Resolved), resolution text, submission date, and timestamps.
+    \item \textbf{Product Collection:} Stores LPG product information including name, price, weight, type (domestic/commercial), stock quantity, description, availability status (isAvailable), and timestamps.
+    \item \textbf{Distributor Collection:} Stores distributor information including name, area of operation, contact number, address, and timestamps.
+\end{enumerate}
+
+\subsection{Entity Relationship Diagram}
+\begin{figure}[H]
+    \centering
+\begin{tikzpicture}[
+    entity/.style={rectangle, draw, fill=blue!10, minimum width=3cm, minimum height=0.8cm, text centered, font=\small\bfseries},
+    attr/.style={ellipse, draw, fill=green!5, minimum width=1.5cm, minimum height=0.5cm, text centered, font=\tiny},
+    rel/.style={diamond, draw, fill=yellow!15, minimum width=1.5cm, minimum height=0.8cm, text centered, font=\small, aspect=2},
+    line/.style={thin}
+]
+
+% Entities
+\node[entity] (user) at (0,0) {User};
+\node[entity] (booking) at (6,2) {Booking};
+\node[entity] (complaint) at (6,-2) {Complaint};
+\node[entity] (product) at (12,2) {Product};
+\node[entity] (distributor) at (12,-2) {Distributor};
+
+% Relationships
+\node[rel] (places) at (3,2) {places};
+\node[rel] (files) at (3,-2) {files};
+
+% Lines
+\draw[line] (user) -- (places);
+\draw[line] (places) -- (booking);
+\draw[line] (user) -- (files);
+\draw[line] (files) -- (complaint);
+
+% Cardinality
+\node[font=\tiny] at (1.2,2.3) {1};
+\node[font=\tiny] at (4.8,2.3) {N};
+\node[font=\tiny] at (1.2,-1.7) {1};
+\node[font=\tiny] at (4.8,-1.7) {N};
+
+\end{tikzpicture}
+    \caption{Entity Relationship Diagram}
+    \label{fig:er_diagram}
+\end{figure}
+\noindent
+The ER diagram illustrates the relationships between the main entities in GasNova. A User can place multiple Bookings (one-to-many) and file multiple Complaints (one-to-many). Products and Distributors are independent entities managed by administrators.
+
+\subsection{API Design}
+The GasNova backend exposes the following RESTful API endpoints:
+
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \small
+    \begin{tabular}{|c|p{4cm}|p{5cm}|}
+        \hline
+        \textbf{Method} & \textbf{Endpoint} & \textbf{Description} \\
+        \hline
+        POST & /api/register & Register a new user \\
+        \hline
+        POST & /api/login & Login with username and password \\
+        \hline
+        GET & /api/bookings & Get all bookings (admin) \\
+        \hline
+        GET & /api/bookings/user/:userId & Get bookings for a specific user \\
+        \hline
+        POST & /api/bookings & Create a new booking \\
+        \hline
+        GET & /api/bookings/search/:refId & Search booking by reference ID \\
+        \hline
+        PUT & /api/bookings/:id & Update booking status \\
+        \hline
+        DELETE & /api/bookings/:id & Delete a booking \\
+        \hline
+        GET & /api/complaints & Get all complaints \\
+        \hline
+        POST & /api/complaints & Submit a new complaint \\
+        \hline
+        PUT & /api/complaints/:id & Update complaint status \\
+        \hline
+        GET & /api/products & Get all products \\
+        \hline
+        POST & /api/products & Add a new product \\
+        \hline
+        PUT & /api/products/:id & Update product details \\
+        \hline
+        DELETE & /api/products/:id & Delete a product \\
+        \hline
+        GET & /api/distributors & Get all distributors \\
+        \hline
+        POST & /api/distributors & Add a new distributor \\
+        \hline
+        PUT & /api/distributors/:id & Update distributor details \\
+        \hline
+        DELETE & /api/distributors/:id & Delete a distributor \\
+        \hline
+        GET & /api/users & Get all users (admin) \\
+        \hline
+        DELETE & /api/users/:id & Delete a user (admin) \\
+        \hline
+    \end{tabular}
+    \caption{RESTful API Endpoints}
+    \label{tab:api_endpoints}
+\end{table}
+
+\subsection{Sample Code}
+\textbf{Booking Model (Mongoose Schema):}
+\begin{lstlisting}[style=jsstyle]
+import mongoose from 'mongoose';
+
+const bookingSchema = new mongoose.Schema({
+    user: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: 'User',
+        required: true,
+    },
+    productName: { type: String, required: true },
+    amount: { type: Number, required: true },
+    address: { type: String, required: true },
+    deliveryDate: { type: Date, required: true },
+    status: {
+        type: String,
+        enum: ['Booked', 'Dispatched', 'Delivered', 'Cancelled'],
+        default: 'Booked',
+    },
+    refId: {
+        type: String,
+        default: () => 'B' + Date.now().toString().slice(-8),
+    },
+}, { timestamps: true });
+
+const Booking = mongoose.model('Booking', bookingSchema);
+export default Booking;
+\end{lstlisting}
+
+
+

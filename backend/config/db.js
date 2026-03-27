@@ -8,7 +8,7 @@ const connectDB = async () => {
     console.log(`MongoDB Connected: ${conn.connection.host}`);
   } catch (error) {
     console.error(`MongoDB Connection Error: ${error.message}`);
-    process.exit(1);
+    console.error('Make sure your IP is whitelisted in MongoDB Atlas (Network Access) and credentials are correct.');
   }
 };
 

@@ -1,0 +1,46 @@
+\chapter{SUPPORTING LITERATURE}
+
+\section{Overview of the MERN Stack}
+The MERN stack is a popular full-stack JavaScript framework used for building modern web applications. It consists of four key technologies: MongoDB, Express.js, React, and Node.js. Each component plays a specific role in enabling the development of scalable, high-performance web applications.\\\\
+\textbf{MongoDB} is a NoSQL, document-oriented database that stores data in flexible, JSON-like BSON (Binary JSON) documents. Unlike traditional relational databases, MongoDB allows developers to work with dynamic schemas, making it ideal for applications where data structures may evolve over time. MongoDB Atlas, the cloud-hosted version, provides automatic scaling, built-in security features, and global distribution capabilities.\\\\
+\textbf{Express.js} is a minimal and flexible Node.js web application framework that provides a robust set of features for building RESTful APIs and web applications. It simplifies the process of handling HTTP requests, defining routes, and implementing middleware for tasks such as authentication, input validation, and error handling.\\\\
+\textbf{React} is a declarative, component-based JavaScript library developed by Facebook for building user interfaces. React's Virtual DOM efficiently updates and renders components, resulting in fast and responsive user experiences. Its ecosystem includes tools like React Router for client-side routing and Context API for state management.\\\\
+\textbf{Node.js} is a server-side JavaScript runtime built on Chrome's V8 engine. It enables developers to use JavaScript for both frontend and backend development, promoting code consistency and reducing the learning curve. Node.js uses an event-driven, non-blocking I/O model that makes it lightweight and efficient for data-intensive real-time applications.
+
+\section{LPG Distribution and Management Systems}
+The distribution and management of Liquefied Petroleum Gas (LPG) is a critical aspect of the energy sector. In many countries, LPG booking and delivery processes have traditionally relied on manual systems, including phone-based bookings and paper-based record keeping. These manual systems often suffer from inefficiencies such as delayed order processing, lack of real-time tracking, and limited complaint resolution mechanisms.\\\\
+Digital transformation in the LPG sector has led to the development of online booking platforms that streamline the process from order placement to delivery. Modern LPG management systems typically include features such as online cylinder booking, delivery scheduling, order tracking, distributor management, and customer complaint handling. These systems aim to improve operational efficiency, enhance customer satisfaction, and provide data-driven insights for better decision-making.\\\\
+Several government and private initiatives have introduced web-based and mobile-based solutions for LPG booking. For example, in India, platforms integrated with IVRS (Interactive Voice Response Systems) and web portals have been deployed to facilitate cylinder booking and subsidy management. These systems demonstrate the growing trend toward digitization and the benefits of technology-driven service delivery in the energy sector.
+
+\section{Authentication and Authorization in Web Applications}
+Security is a fundamental requirement in any web application that handles user data. Two key security mechanisms are authentication (verifying user identity) and authorization (controlling access to resources based on user roles).\\\\
+\textbf{JSON Web Tokens (JWT)} are a widely used standard for securely transmitting information between parties as a JSON object. In a typical JWT-based authentication flow, the server generates a signed token upon successful login, which the client stores and includes in subsequent API requests. The server verifies the token to authenticate the user without maintaining session state, making JWT ideal for stateless RESTful APIs.\\\\
+\textbf{bcrypt} is a password hashing algorithm based on the Blowfish cipher. It incorporates a salt to protect against rainbow table attacks and uses an adaptive cost factor that can be increased to make brute-force attacks computationally expensive. bcrypt is widely recommended for securely storing user passwords in web applications.\\\\
+\textbf{Role-Based Access Control (RBAC)} is an authorization mechanism that restricts system access based on the roles assigned to users. In a typical RBAC implementation, each user is assigned a role (e.g., ``user'' or ``admin''), and the system enforces permissions based on the user's role. This approach simplifies access management and ensures that sensitive operations are only accessible to authorized users.
+
+\section{RESTful API Design Principles}
+REST (Representational State Transfer) is an architectural style for designing networked applications. RESTful APIs use standard HTTP methods (GET, POST, PUT, DELETE) to perform CRUD (Create, Read, Update, Delete) operations on resources identified by URIs (Uniform Resource Identifiers).\\\\
+Key principles of RESTful API design include:
+\begin{itemize}
+    \item \textbf{Statelessness:} Each request from the client contains all the information needed to process the request. The server does not store client state between requests.
+    \item \textbf{Resource-Based:} APIs expose resources (e.g., bookings, users, products) that are identified by unique URIs.
+    \item \textbf{Standard HTTP Methods:} Operations are mapped to HTTP methods---GET for retrieval, POST for creation, PUT for updates, and DELETE for removal.
+    \item \textbf{JSON Response Format:} Data is typically exchanged in JSON format, which is lightweight and easy to parse in JavaScript applications.
+\end{itemize}
+\noindent
+In GasNova, the backend exposes RESTful API endpoints for managing bookings (\texttt{/api/bookings}), users (\texttt{/api/users}), products (\texttt{/api/products}), complaints (\texttt{/api/complaints}), distributors (\texttt{/api/distributors}), and authentication (\texttt{/api/register}, \texttt{/api/login}).
+
+\section{Existing Systems and Comparison}
+Several existing systems provide LPG booking and management functionality. Government portals and mobile applications in India, such as Indane, HP Gas, and Bharat Gas platforms, offer online cylinder booking, subsidy tracking, and delivery scheduling. However, these systems are typically proprietary, tightly coupled with specific LPG distributors, and may lack modern UI/UX features.\\\\
+Third-party applications built using modern web frameworks offer more flexible and customizable solutions. By leveraging the MERN stack, GasNova provides a modular, scalable, and maintainable platform that can be adapted to different distributor networks and business requirements. The use of React for the frontend ensures a responsive and dynamic user experience, while MongoDB's flexible schema allows for easy adaptation to changing data requirements.\\\\
+Compared to existing systems, GasNova offers the following advantages:
+\begin{itemize}
+    \item Modern, responsive UI built with React.js
+    \item Cloud-hosted database (MongoDB Atlas) for reliability and scalability
+    \item Secure authentication with JWT and bcrypt
+    \item Role-based access control for administrative functions
+    \item RESTful API architecture for clean separation of concerns
+    \item Delivery date validation to prevent scheduling errors
+\end{itemize}
+
+

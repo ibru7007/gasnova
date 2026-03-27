@@ -1,0 +1,186 @@
+\chapter{TESTING}
+Testing is a crucial part of web application development, ensuring that the application runs smoothly, is free of bugs, and provides a seamless experience for users. Without proper testing, a web application may have broken functionality, security vulnerabilities, or poor user experience. It involves different types of testing, such as unit testing, integration testing, system testing, regression testing, and performance testing.
+\noindent
+Unit testing checks individual components such as API routes, form validation, and database operations to ensure they work correctly. Integration testing ensures that different application layers, such as the React frontend, Express.js backend, and MongoDB database, work together smoothly. System testing evaluates the entire application as a complete system. Performance testing ensures the application responds efficiently under different conditions.
+
+\section{Unit Testing}
+Unit testing focuses on testing individual components of the application, such as API endpoints, form validations, database model operations, and React component rendering, to ensure they function correctly in isolation. For example, unit tests can verify if a booking is correctly saved to the database with the appropriate fields, or if the login endpoint returns a valid JWT token.
+
+
+
+\renewcommand{\arraystretch}{1.3}
+
+\begin{longtable}{|p{1.5cm}|p{2.5cm}|p{4cm}|p{4cm}|c|}
+    
+    \hline
+    \textbf{Test Case ID} & \textbf{Component} & \textbf{Test Description} & \textbf{Expected Result} & \textbf{Status} \\
+    \hline
+    \endfirsthead
+
+    \hline
+    \textbf{Test Case ID} & \textbf{Component} & \textbf{Test Description} & \textbf{Expected Result} & \textbf{Status} \\
+    \hline
+    \endhead
+
+    \hline
+    
+    \endfoot
+
+    \hline
+    \caption{Unit Test Cases for GasNova} \label{tab:unit_tests} \\
+    \endlastfoot
+
+    UT01 & User Registration & \raggedright Verify that a new user can register with valid name, username, email, and password & \raggedright User is created in the database with hashed password & Pass \\
+    \hline
+    UT02 & User Login & \raggedright Verify that a registered user can log in with correct credentials & \raggedright JWT token and user details are returned & Pass \\
+    \hline
+    UT03 & Password Hashing & \raggedright Ensure passwords are hashed using bcrypt before storage & \raggedright Stored password differs from plain-text input & Pass \\
+    \hline
+    UT04 & Booking Creation & \raggedright Verify that a booking is created with all required fields & \raggedright Booking is saved with product name, amount, address, delivery date, and status ``Booked'' & Pass \\
+    \hline
+    UT05 & Reference ID Generation & \raggedright Check that each booking receives a unique reference ID & \raggedright Reference ID starts with ``B'' followed by 8 digits & Pass \\
+    \hline
+    UT06 & Delivery Date Validation & \raggedright Ensure delivery date must be within 4 days from today & \raggedright Invalid dates are rejected with an appropriate error message & Pass \\
+    \hline
+    UT07 & Complaint Submission & \raggedright Validate that a complaint is created with subject and description & \raggedright Complaint is saved with ``Pending'' status & Pass \\
+    \hline
+    UT08 & Product CRUD & \raggedright Test create, read, update, and delete operations on products & \raggedright All CRUD operations execute correctly & Pass \\
+    \end{longtable}
+
+
+
+
+\newpage
+\section{Integration Testing}
+Integration testing ensures that different application components interact correctly with each other without errors. It checks whether the React frontend correctly communicates with the Express.js backend, and whether the backend properly interacts with the MongoDB database. For example, integration tests verify whether submitting a booking form on the frontend correctly creates a booking record in the database through the API.
+\FloatBarrier % Prevents table from moving to the next page
+\vspace{-10pt} % Reduces extra space before the table
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \small
+    \begin{tabular}{|c|p{3cm}|p{3cm}|p{3cm}|c|}
+        \hline
+        \textbf{Test Case ID} & \textbf{Component} & \textbf{Test Description} & \textbf{Expected Result} & \textbf{Status} \\
+        \hline
+        IT01 & Frontend and Auth API & Verify that the login form correctly sends credentials and receives a JWT token & User is authenticated and redirected to dashboard & Pass \\
+        \hline
+        IT02 & Booking Form and API & Ensure that submitting the booking form creates a booking in MongoDB & Booking is saved and reference ID is displayed & Pass \\
+        \hline
+        IT03 & Complaint Form and API & Verify that the complaint form submission creates a complaint record & Complaint is saved with ``Pending'' status & Pass \\
+        \hline
+        IT04 & Admin Panel and User API & Check that the admin user management page fetches and displays all users & All registered users are listed correctly & Pass \\
+        \hline
+        IT05 & Product Display and API & Verify that the booking page fetches and displays available products & Products from the database are shown with correct prices & Pass \\
+        \hline
+        IT06 & Booking Status Update & Ensure that admin can update booking status through the API & Booking status changes are reflected in the database & Pass \\
+        \hline
+    \end{tabular}
+    \caption{Integration Test Cases for GasNova}
+    \label{tab:integration_tests}
+\end{table}
+\newpage
+\section{System Testing}
+System testing evaluates the entire application as a complete system to ensure that all components work together correctly. It verifies the application's functionality, performance, and user experience across different browsers and devices. Unlike unit or integration testing, system testing checks how the application behaves as a whole, including UI rendering, API responses, database operations, and authentication flows.\\
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|c|c|p{4cm}|p{3cm}|c|}
+        \hline
+        \textbf{Test Case ID} & \textbf{Component} & \textbf{Test Description} & \textbf{Expected Result} & \textbf{Status} \\
+        \hline
+        ST01 & Application Launch & Verify that both frontend and backend servers start without errors & Frontend loads at localhost:5173 and backend at localhost:5000 & Pass \\
+        \hline
+        ST02 & User Interface & Check if all UI elements render and function properly across pages & All buttons, forms, cards, and navigation work correctly & Pass \\
+        \hline
+        ST03 & End-to-End Booking & Ensure a user can register, log in, book a cylinder, and view the booking in history & Complete booking workflow executes successfully & Pass \\
+        \hline
+        ST04 & Role-Based Access & Verify that protected routes redirect unauthorized users & Admin pages are inaccessible to regular users and vice versa & Pass \\
+        \hline
+        ST05 & Database Connectivity & Confirm that the application connects to MongoDB Atlas successfully & Data is persisted and retrieved correctly & Pass \\
+        \hline
+    \end{tabular}
+    \caption{System Test Cases for GasNova}
+    \label{tab:system_tests}
+\end{table}
+\newpage
+\section{Regression Testing}
+Regression testing ensures that recent changes or updates in code do not negatively affect the existing functionality of the application. It helps confirm that new features or bug fixes have not unintentionally broken any part of the application that was previously working.
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \small
+    \begin{tabular}{|c|c|p{3cm}|p{3cm}|c|}
+        \hline
+        \textbf{Test Case ID} & \textbf{Component} & \textbf{Test Description} & \textbf{Expected Result} & \textbf{Status} \\
+        \hline
+        RT01 & User Authentication & \raggedright Verify that login and registration work after adding delivery date validation & \raggedright Authentication flow is unaffected & Pass \\
+        \hline
+        RT02 & Booking System & \raggedright Ensure existing bookings display correctly after adding new API endpoints & \raggedright Previous bookings are intact and accessible & Pass \\
+        \hline
+        RT03 & Complaint System & \raggedright Check that complaint submission works after UI redesign & \raggedright Complaints are saved and displayed correctly & Pass \\
+        \hline
+        RT04 & Product Catalog & \raggedright Verify product management works after connecting frontend to API & \raggedright All CRUD operations function correctly & Pass \\
+        \hline
+        RT05 & Navigation & \raggedright Test all route transitions after adding protected route middleware & \raggedright Navigation works correctly with proper redirects & Pass \\
+        \hline
+        RT06 & Admin Panel & \raggedright Validate admin functionalities after backend route updates & \raggedright All admin management features work as expected & Pass \\
+        \hline
+    \end{tabular}
+    \caption{Regression Test Cases for GasNova}
+    \label{tab:regression_tests}
+\end{table}
+\newpage
+\section{API Testing}
+API testing verifies that the backend RESTful API endpoints respond correctly to different types of requests. This includes testing valid requests, invalid inputs, authentication requirements, and error handling. API testing is essential for ensuring the reliability and security of the backend services.
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \small
+    \begin{tabular}{|c|c|p{3cm}|p{3cm}|c|}
+        \hline
+        \textbf{Test Case ID} & \textbf{Component} & \textbf{Test Description} & \textbf{Expected Result} & \textbf{Status} \\
+        \hline
+        AT01 & POST /api/register & \raggedright Send registration request with valid data & \raggedright 201 status with success message & Pass \\
+        \hline
+        AT02 & POST /api/register & \raggedright Send registration with duplicate username & \raggedright 400 status with ``Username already taken'' message & Pass \\
+        \hline
+        AT03 & POST /api/login & \raggedright Send login with correct credentials & \raggedright 200 status with JWT token and user data & Pass \\
+        \hline
+        AT04 & POST /api/login & \raggedright Send login with incorrect password & \raggedright 401 status with error message & Pass \\
+        \hline
+        AT05 & POST /api/bookings & \raggedright Create booking with delivery date beyond 4 days & \raggedright 400 status with validation error message & Pass \\
+        \hline
+        AT06 & GET /api/bookings/search/:refId & \raggedright Search with a valid reference ID & \raggedright 200 status with booking details & Pass \\
+        \hline
+    \end{tabular}
+    \caption{API Test Cases for GasNova}
+    \label{tab:api_tests}
+\end{table}
+
+\newpage
+\section{Performance Testing}
+Performance testing ensures that the application responds quickly and efficiently under different conditions. It checks response times, database query performance, frontend rendering speed, and API throughput to ensure an optimal user experience.\\
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|c|c|p{4cm}|p{3cm}|c|}
+        \hline
+        \textbf{Test Case ID} & \textbf{Component} & \textbf{Test Description} & \textbf{Expected Result} & \textbf{Status} \\
+        \hline
+        PT01 & API Response Time & Measure average response time for API endpoints & Response time under 500ms for standard requests & Pass \\
+        \hline
+        PT02 & Page Load Time & Check frontend page load times & Pages load within 2-3 seconds & Pass \\
+        \hline
+        PT03 & Database Queries & Monitor MongoDB query execution time & Queries complete within 200ms & Pass \\
+        \hline
+        PT04 & Concurrent Users & Test application behavior with multiple simultaneous users & Application handles concurrent requests without errors & Pass \\
+        \hline
+        PT05 & Network Latency & Verify MongoDB Atlas connection latency & Database operations complete within acceptable time & Pass \\
+        \hline
+    \end{tabular}
+    \caption{Performance Test Cases for GasNova}
+    \label{tab:performance_tests}
+\end{table}
+
+

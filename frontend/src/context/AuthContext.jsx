@@ -32,11 +32,38 @@ export const AuthProvider = ({ children }) => {
     setUser(null);
   };
 
+  // Update user profile (addresses, name, email) — persists to backend
+  const updateUserProfile = async (updates) => {
+    try {
+      const response = await fetch('http://localhost:5000/api/users/profile', {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${user.token}`,
+        },
+        body: JSON.stringify(updates),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to update profile');
+      }
+
+      const updatedUser = await response.json();
+      // Keep the token from local state (backend doesn't return it)
+      const newUserData = { ...updatedUser, token: user.token };
+      localStorage.setItem("user", JSON.stringify(newUserData));
+      setUser(newUserData);
+    } catch (error) {
+      console.error("Error updating profile:", error);
+    }
+  };
+
   const value = {
     user,
     loading,
     loginUser,
-    logout
+    logout,
+    updateUserProfile,
   };
 
   return (

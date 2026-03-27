@@ -1,0 +1,64 @@
+\chapter{SYSTEM DESIGN }
+
+ \section{Use case model}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth,height=0.6\textwidth]{KV_use.png}
+    \caption{Use case Diagram}
+    \label{fig:Use_case}
+\end{figure}
+diagram explanation
+
+ \section{Activity Diagram}
+ \subsection{Character Movement}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth,height=0.6\textwidth]{player_state.png}
+    \caption{activity diagram}
+    \label{fig:Use_case}
+\end{figure}
+diagram explanation
+
+\subsection{Question Design}
+The Questions are stored in JSON format which helps the system to easily and  randomly fetch the questions from file. Each question is displayed at specific checkpoints within the maze, requiring players to submit a correct solution before progressing further. Real-time validation using the JDoodle API provides immediate feedback, helping players understand errors and improve their coding skills. This interactive approach makes learning programming both fun and challenging.\\\\
+\textbf{JSON File Structure}\\\\
+The JSON file in my project stores coding questions in a structured format, making it easy to retrieve and display them in the game. Each question is represented as an object in a list, containing key attributes such as \texttt{questionType}, \texttt{questionText}, \texttt{description}, \texttt{input},and\\
+\texttt{expectedOutput}. 
+\\\\
+In the game, when a player reaches a checkpoint, the system fetches a question from this JSON file based on predefined logic. The \texttt{questionText} presents the problem statement, and `description` provides additional details. The \texttt{input} field gives a sample input that the player’s code needs to process, while \texttt{expectedOutput} serves as a reference to verify the correctness of the submission. This structure ensures seamless integration with the JDoodle API, which compiles and executes the player’s code, comparing its output against \texttt{expectedOutput}. By using JSON, the game efficiently manages and updates coding challenges, enhancing flexibility and scalability.
+
+\begin{lstlisting}[style=csharpstyle]
+[
+    {
+        "questionType": "Coding",
+        "questionText": "Reverse a string",
+        "description": "Given a string, reverse the string and return it.",
+        "input": "hello",
+        "expectedOutput": "olleh"
+    },
+    {
+        "questionType": "Coding",
+        "questionText": "Find the factorial of a number",
+        "description": "Write a function to compute the factorial of a given number 'n'.",
+        "input": "5",
+        "expectedOutput": "120"
+    },
+    {
+        "questionType": "Coding",
+        "questionText": "Palindrome check",
+        "description": "Given a string, check if it is a palindrome.",
+        "input": "madam",
+        "expectedOutput": "true"
+    },
+    {
+        "questionType": "Coding",
+        "questionText": "Find the missing number in an array",
+        "description": "Given an array containing 'n' distinct numbers taken from 1 to 'n+1', find the missing number.",
+        "input": "[1, 2, 3, 5, 6]",
+        "expectedOutput": "4"
+    },
+]
+\end{lstlisting}
+
+
+

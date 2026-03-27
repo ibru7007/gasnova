@@ -1,0 +1,24 @@
+\chapter{INTRODUCTION}
+
+Liquefied Petroleum Gas (LPG) is one of the most widely used household fuel sources in India and across the globe. The process of booking, tracking, and managing LPG cylinder deliveries has traditionally relied on manual methods, phone calls, and in-person visits to distributors. These conventional approaches often lead to inefficiencies, delayed deliveries, lack of transparency in order tracking, and poor complaint resolution mechanisms. With the rapid growth of digital technologies and web-based solutions, there is a significant opportunity to modernize these processes and deliver a superior experience to consumers and service providers alike.
+\\\\
+GasNova is a full-stack web application developed using the MERN stack---MongoDB, Express.js, React, and Node.js---to address these challenges. The application provides a comprehensive digital platform for LPG gas cylinder booking and management, enabling customers to book cylinders online, track delivery status in real time, register complaints, and locate nearby distributors. On the administrative side, the platform offers centralized management of users, products, distributors, and complaints through an intuitive dashboard.
+\\\\
+The system implements robust security measures, including JWT (JSON Web Token)-based authentication and bcrypt password hashing, to ensure data protection and secure access. Role-based access control distinguishes between regular users and administrators, ensuring that sensitive management operations are restricted to authorized personnel. The backend is built with Express.js and connects to MongoDB Atlas, a cloud-hosted NoSQL database, for reliable and scalable data storage.
+\\\\
+The frontend of GasNova is developed using React.js, leveraging modern features such as React Router for seamless client-side navigation and Context API for efficient global state management. The user interface is designed with a clean, modern aesthetic inspired by banking applications, featuring responsive layouts, card-based components, and smooth user interactions.
+\\\\
+Key features of GasNova include:
+\begin{itemize}
+    \item \textbf{User Registration and Authentication:} Secure sign-up and login with JWT tokens and encrypted passwords.
+    \item \textbf{LPG Cylinder Booking:} Browse products, select delivery address and date, and confirm bookings with unique reference IDs.
+    \item \textbf{Delivery Date Validation:} Delivery dates are restricted to within four days from the booking date, enforced on both frontend and backend.
+    \item \textbf{Booking History and Tracking:} Users can view past bookings and track the current status of active orders.
+    \item \textbf{Complaint Registration:} Users can report service or delivery issues, which administrators can review and resolve.
+    \item \textbf{Distributor Locator:} Users can find nearby LPG distributors with contact information and addresses.
+    \item \textbf{Admin Dashboard:} Comprehensive management panel for users, products, distributors, and complaints.
+\end{itemize}
+\noindent
+This project demonstrates the practical application of full-stack web development using the MERN stack to solve a real-world problem. It showcases the integration of a React-based frontend with an Express.js backend and MongoDB database, following RESTful API design principles. The project serves as both a functional application and a learning exercise in modern web development best practices.
+
+

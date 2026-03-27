@@ -14,6 +14,12 @@ const Login = () => {
   const handleLogin = async (e) => {
     e.preventDefault();
     setError('');
+
+    if (password.length < 8) {
+      setError('Password must be at least 8 characters');
+      return;
+    }
+
     setLoading(true);
     try {
       const response = await fetch('http://localhost:5000/api/login', {
@@ -62,10 +68,11 @@ const Login = () => {
             <input
               type="password"
               className="input-field"
-              placeholder="Enter your password"
+              placeholder="Min. 8 characters"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
+              minLength={8}
             />
           </div>
 

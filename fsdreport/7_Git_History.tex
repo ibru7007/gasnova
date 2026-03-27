@@ -1,0 +1,48 @@
+\chapter{GIT HISTORY }
+To ensure proper version management and collaborative development, the entire GasNova project is maintained using Git version control and hosted on GitHub. Git provides a robust system for tracking code changes, managing branches, and enabling team collaboration. Every significant change to the codebase---including new feature implementations, bug fixes, UI redesigns, and backend API updates---is committed with descriptive messages, creating a detailed history of the project's evolution.\\\\
+\noindent
+Key milestones tracked in the Git history include:
+\begin{itemize}
+    \item \textbf{Initial Setup:} Project initialization with React (Vite) frontend and Express.js backend, including MongoDB Atlas connection configuration.
+    \item \textbf{Authentication Implementation:} User registration and login functionality with JWT tokens and bcrypt password hashing.
+    \item \textbf{Core Features:} Implementation of booking, complaint, distributor, and product management modules with full CRUD operations.
+    \item \textbf{Frontend-Backend Integration:} Connecting all frontend pages to the backend API, replacing localStorage-based data management with API calls.
+    \item \textbf{UI Redesign:} Comprehensive UI overhaul with a modern, dark-themed, banking-inspired design using orange accent colors and card-based layouts.
+    \item \textbf{Delivery Date Restriction:} Adding frontend and backend validation to restrict delivery dates to within 4 days from the booking date.
+    \item \textbf{Bug Fixes and Refinements:} Resolving linting issues, fixing authentication flows, and ensuring consistent data models between frontend and backend.
+\end{itemize}
+\noindent
+The GitHub repository serves as the centralized location for storing, sharing, and reviewing the project code. It enables easy access to any version of the codebase, facilitates code reviews, and provides a backup of all project files. Branching strategies ensure that experimental features can be developed in isolation before being merged into the main branch.
+
+\begin{figure}[H]
+    \centering
+\begin{tikzpicture}[
+    commit/.style={circle, draw, fill=blue!20, minimum size=0.6cm, inner sep=0pt, font=\tiny},
+    label/.style={font=\small, text width=5cm},
+    arrow/.style={-{Stealth[length=2mm]}, thick}
+]
+\node[commit] (c1) at (0,0) {};
+\node[label, right] at (0.5,0) {Initial project setup};
+\node[commit] (c2) at (0,-1) {};
+\node[label, right] at (0.5,-1) {Added authentication (JWT + bcrypt)};
+\node[commit] (c3) at (0,-2) {};
+\node[label, right] at (0.5,-2) {Implemented booking module};
+\node[commit] (c4) at (0,-3) {};
+\node[label, right] at (0.5,-3) {Added complaint and distributor modules};
+\node[commit] (c5) at (0,-4) {};
+\node[label, right] at (0.5,-4) {Connected frontend to backend API};
+\node[commit] (c6) at (0,-5) {};
+\node[label, right] at (0.5,-5) {UI redesign with modern dark theme};
+\node[commit] (c7) at (0,-6) {};
+\node[label, right] at (0.5,-6) {Added delivery date validation};
+
+\draw[arrow] (c1) -- (c2);
+\draw[arrow] (c2) -- (c3);
+\draw[arrow] (c3) -- (c4);
+\draw[arrow] (c4) -- (c5);
+\draw[arrow] (c5) -- (c6);
+\draw[arrow] (c6) -- (c7);
+\end{tikzpicture}
+    \caption{Git Commit History Timeline}
+    \label{fig:git_history}
+\end{figure}

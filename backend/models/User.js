@@ -27,6 +27,16 @@ const userSchema = new mongoose.Schema({
     enum: ['user', 'admin'],
     default: 'user',
   },
+  addresses: [
+    {
+      id: String,
+      street: String,
+      city: String,
+      state: String,
+      zip: String,
+      isDefault: { type: Boolean, default: false },
+    }
+  ],
 }, {
   timestamps: true,
 });

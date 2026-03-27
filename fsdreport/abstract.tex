@@ -1,0 +1,16 @@
+\chapter*{ \begin{center} 
+    \textbf{\LARGE ABSTRACT}  % Large, bold, and centered heading  
+\end{center} }  
+\addcontentsline{toc}{chapter}{ABSTRACT}  
+\vspace{-2cm}  % Adjust this value if needed to reduce space further  
+ 
+
+ GasNova is a full-stack web application developed using the MERN stack (MongoDB, Express.js, React, and Node.js) for streamlining the booking and management of LPG gas cylinders. The system is designed to provide a seamless and efficient experience for both consumers and administrators by digitizing the traditionally manual process of gas cylinder booking, delivery tracking, and complaint resolution. The application supports two primary user roles: Customer and Administrator.
+\\\\
+Customers can register and log in securely using JWT-based authentication. Once logged in, they can browse available LPG products (domestic and commercial cylinders), select a delivery address, choose a delivery date (restricted to within four days from the current date), and place a booking. Each booking generates a unique reference ID that allows users to track the status of their order. Customers can also view their booking history, register complaints regarding service or delivery issues, and locate nearby distributors.
+\\\\
+The Administrator panel provides comprehensive management capabilities, including user account management, product catalog management (add, update, and remove LPG products), distributor network management (add, edit, and delete distributor information), and complaint resolution (view, update status, and provide resolutions). The backend is powered by Express.js with RESTful API endpoints, and data is persisted in MongoDB Atlas, a cloud-hosted NoSQL database. Password security is ensured through bcrypt hashing, and role-based access control restricts sensitive operations to authorized users only.
+\\\\
+The frontend is built with React.js, utilizing React Router for client-side routing and Context API for global state management. The user interface follows a modern, responsive design with a clean banking-inspired aesthetic. The application demonstrates a practical implementation of the MERN stack for building real-world service-oriented web applications.
+
+

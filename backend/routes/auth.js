@@ -16,6 +16,10 @@ router.post("/register", async (req, res) => {
   try {
     const { name, username, email, password } = req.body;
 
+    if (!password || password.length < 8) {
+      return res.status(400).json({ message: "Password must be at least 8 characters" });
+    }
+
     // Check if username or email already taken
     const usernameTaken = await User.findOne({ username: username.toLowerCase() });
     if (usernameTaken) return res.status(400).json({ message: "Username already taken" });
@@ -45,6 +49,7 @@ router.post('/login', async (req, res) => {
         username: user.username,
         email: user.email,
         role: user.role,
+        addresses: user.addresses || [],
         token: generateToken(user._id, user.role),
       });
     } else {

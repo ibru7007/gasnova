@@ -1,0 +1,79 @@
+\chapter{DEPLOYMENT}
+\section{Folder Structure}
+The GasNova project follows a well-organized folder structure that separates the frontend and backend codebases, promoting modularity and maintainability. The project root contains two main directories---\texttt{frontend} and \texttt{backend}---along with configuration files for version control and package management.\\\\
+\noindent
+\textbf{Project Root:}
+\begin{lstlisting}[style=jsstyle]
+GasNova_react_Final_project/
+  frontend/           # React.js frontend application
+    src/
+      components/     # Reusable UI components (Navbar, ProtectedRoute)
+      context/        # React Context API (AuthContext)
+      pages/          # Page components (Login, Register, Dashboard, etc.)
+      utils/          # Utility functions
+      App.jsx         # Main application component with routing
+      main.jsx        # Entry point
+      index.css       # Global styles
+  backend/            # Express.js backend API
+    config/           # Database configuration (MongoDB connection)
+    middleware/       # Authentication middleware
+    models/           # Mongoose schemas (User, Booking, Complaint, Product, Distributor)
+    routes/           # API route handlers (auth, bookings, complaints, etc.)
+    server.js         # Express server entry point
+    .env              # Environment variables (MongoDB URI, JWT secret)
+  package.json        # Root package configuration
+\end{lstlisting}
+
+\section{Deployment Steps}
+The GasNova application can be deployed using the following steps:
+\begin{enumerate}
+    \item \textbf{Prerequisites:} Install Node.js (v18 or later) and npm on the deployment machine. Ensure a stable internet connection for MongoDB Atlas access.
+    \item \textbf{Clone Repository:} Clone the project repository from GitHub using \texttt{git clone}.
+    \item \textbf{Backend Setup:}
+    \begin{itemize}
+        \item Navigate to the \texttt{backend} directory.
+        \item Run \texttt{npm install} to install all backend dependencies (Express, Mongoose, bcryptjs, jsonwebtoken, cors, dotenv).
+        \item Create a \texttt{.env} file with the MongoDB Atlas connection URI (\texttt{MONGO\_URI}) and JWT secret (\texttt{JWT\_SECRET}).
+        \item Start the backend server using \texttt{npm run dev} (development) or \texttt{npm start} (production).
+        \item The backend API will be available at \texttt{http://localhost:5000}.
+    \end{itemize}
+    \item \textbf{Frontend Setup:}
+    \begin{itemize}
+        \item Navigate to the \texttt{frontend} directory.
+        \item Run \texttt{npm install} to install all frontend dependencies (React, React Router, Lucide React, Vite).
+        \item Start the development server using \texttt{npm run dev}.
+        \item The frontend will be available at \texttt{http://localhost:5173}.
+    \end{itemize}
+    \item \textbf{Database Configuration:}
+    \begin{itemize}
+        \item Log in to MongoDB Atlas and create a cluster.
+        \item Create a database and configure network access (whitelist IP addresses).
+        \item Copy the connection string and paste it into the \texttt{.env} file.
+    \end{itemize}
+    \item \textbf{Production Build:}
+    \begin{itemize}
+        \item For production deployment, run \texttt{npm run build} in the frontend directory to generate optimized static assets.
+        \item Serve the built frontend using a static file server or integrate it with the Express.js backend.
+        \item Deploy the backend to a cloud platform such as Render, Railway, or AWS.
+    \end{itemize}
+\end{enumerate}
+
+\section{Environment Variables}
+The backend requires the following environment variables configured in the \texttt{.env} file:
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|p{3.5cm}|p{8cm}|}
+        \hline
+        \textbf{Variable} & \textbf{Description} \\
+        \hline
+        MONGO\_URI & MongoDB Atlas connection string for database access \\
+        \hline
+        JWT\_SECRET & Secret key used for signing and verifying JWT tokens \\
+        \hline
+        PORT & Port number for the Express.js server (default: 5000) \\
+        \hline
+    \end{tabular}
+    \caption{Environment Variables}
+    \label{tab:env_vars}
+\end{table}

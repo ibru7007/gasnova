@@ -1,0 +1,207 @@
+\chapter{SYSTEM ANALYSIS }
+ 
+ \section{Module Description}
+ The ``GasNova'' application is divided into multiple functional modules, each playing a key role in ensuring smooth operation, efficient LPG cylinder management, and an intuitive user experience. The main modules include:
+ \begin{itemize}
+    \item \textbf{Authentication Module:} This module is responsible for handling user registration, login, and session management. New users can register by providing their name, username, email, and password. Passwords are securely hashed using the bcrypt algorithm before being stored in the database. Upon successful login, the system generates a JSON Web Token (JWT) that is sent to the client and used for subsequent authenticated API requests. The module supports role-based authentication, distinguishing between regular users and administrators. Username uniqueness and email uniqueness are enforced to prevent duplicate accounts.
+    \item \textbf{Booking Module:} This module manages the entire lifecycle of LPG cylinder bookings. Users can browse available products, select a delivery address from their saved addresses, choose a delivery date (restricted to within four days from the current date), and place a booking. Each booking is assigned a unique reference ID (e.g., ``B12345678'') for tracking purposes. The module records the product name, amount, delivery address, delivery date, and booking status. Booking statuses include ``Booked,'' ``Dispatched,'' ``Delivered,'' and ``Cancelled.'' Administrators can update booking statuses, and users can view their booking history and track active bookings by reference ID.
+    \item \textbf{Complaint Module:} This module enables users to register complaints related to service quality, delivery issues, or product-related problems. Each complaint includes a subject and a detailed description. The system assigns a status to each complaint (``Pending,'' ``In Progress,'' or ``Resolved'') and records the date of submission. Administrators can view all complaints, update their status, and provide resolutions through a dedicated complaint management interface. This module ensures that customer grievances are tracked and addressed in a timely manner.
+    \item \textbf{Product Management Module:} This module allows administrators to manage the LPG product catalog. Products are defined by their name, price, weight, type (domestic or commercial), stock quantity, description, and availability status. Administrators can add new products, update product details (such as price or stock), toggle product availability, and remove products from the catalog. The product catalog is displayed to users during the booking process, ensuring they have access to the latest product information.
+    \item \textbf{Distributor Management Module:} This module manages the network of LPG distributors. Each distributor record includes the distributor's name, area of operation, contact number, and address. Administrators can add, edit, and delete distributor records. On the user side, the ``Distributor Locator'' feature allows customers to browse the list of available distributors and find the nearest one based on area information. This module ensures that the distributor network is up to date and easily accessible to customers.
+    \item \textbf{User Management Module:} This module provides administrators with the ability to view and manage all registered user accounts. Administrators can view user details (name, username, email, role) and perform actions such as deleting user accounts. The module also supports the user profile feature on the customer side, where users can view their account information. Role-based access control ensures that only administrators can access the user management functionality.
+    
+\end{itemize}
+\section{Business Rules}
+Business rules are specific guidelines, conditions, or constraints that govern the operations of a
+business or system. They define how processes and activities should be conducted to ensure
+consistency, fairness, and alignment with business objectives. Business rules help ensure that the
+system behaves as expected and meets the needs of users or stakeholders.\\\\
+\textbf{User Registration and Authentication}
+\begin{itemize}
+    \item All users must register with a unique username and a unique email address before accessing the system.
+    \item Passwords are hashed using bcrypt before storage; plain-text passwords are never stored in the database.
+    \item Upon successful login, a JWT token is generated with a 1-day expiration period and returned to the client.
+    \item Users are assigned a role upon registration (default: ``user''). Only pre-configured accounts have the ``admin'' role.
+    \item All authenticated API requests must include a valid JWT token in the Authorization header.
+\end{itemize}
+\textbf{Booking Management}
+\begin{itemize}
+    \item Users must have at least one saved delivery address before placing a booking.
+    \item The delivery date must be within 4 days from the current date. This restriction is enforced on both the frontend (date picker constraints) and the backend (server-side validation).
+    \item Each booking is automatically assigned a unique reference ID in the format ``B'' followed by 8 digits derived from the current timestamp.
+    \item Booking status transitions follow the lifecycle: Booked $\rightarrow$ Dispatched $\rightarrow$ Delivered. Bookings can also be cancelled.
+    \item Only administrators can update the status of a booking.
+\end{itemize}
+\textbf{Product Management}
+\begin{itemize}
+    \item Products are categorized as either ``domestic'' or ``commercial'' type.
+    \item Each product must have a name and a price. Weight, description, and stock are optional fields.
+    \item Only administrators can add, update, or delete products from the catalog.
+    \item Products can be marked as available or unavailable by toggling the \texttt{isAvailable} flag.
+    \item The product catalog displayed to users during booking includes only available products with their name, price, and weight.
+\end{itemize}
+\textbf{Complaint Handling}
+\begin{itemize}
+    \item Users can register complaints by providing a subject and a detailed description.
+    \item All complaints are initially assigned the ``Pending'' status upon submission.
+    \item Administrators can update complaint statuses to ``In Progress'' or ``Resolved'' and provide resolution notes.
+    \item Complaints are associated with the user who submitted them, enabling administrators to identify the complainant.
+\end{itemize}
+
+\newpage
+\section{Analysis of Architecture (and/ or) Algorithms}
+{\large \textbf{MERN Stack Architecture}}\\\\
+The MERN stack is a full-stack JavaScript framework that enables end-to-end development of web applications using a single programming language. For GasNova, the MERN stack provides a cohesive and efficient development environment, ensuring seamless data flow from the user interface to the database and back.\\\\
+\begin{enumerate}
+    \item \textbf{Frontend -- React.js:}
+    \begin{itemize}
+        \item React.js powers the client-side user interface, providing a fast, responsive, and component-based architecture.
+        \item React Router enables seamless client-side navigation between pages such as Login, Dashboard, Book Cylinder, Booking History, Complaint, and Admin panels.
+        \item The Context API is used for global state management, particularly for authentication state (logged-in user, token, role).
+        \item The frontend communicates with the backend via HTTP requests (using the Fetch API) to RESTful API endpoints.
+    \end{itemize}
+    \item \textbf{Backend -- Express.js and Node.js:}
+    \begin{itemize}
+        \item Express.js serves as the backend web framework, handling API routing, middleware processing, and request/response lifecycle management.
+        \item The backend defines RESTful routes for authentication (\texttt{/api/register}, \texttt{/api/login}), bookings (\texttt{/api/bookings}), complaints (\texttt{/api/complaints}), distributors (\texttt{/api/distributors}), products (\texttt{/api/products}), and users (\texttt{/api/users}).
+        \item Middleware such as CORS (Cross-Origin Resource Sharing) and JSON body parsing are configured to enable secure cross-origin communication and request processing.
+        \item Node.js provides the runtime environment, enabling asynchronous, event-driven server-side execution.
+    \end{itemize}
+    \item \textbf{Database -- MongoDB Atlas:}
+    \begin{itemize}
+        \item MongoDB Atlas is used as the cloud-hosted NoSQL database for persistent data storage.
+        \item Data is organized into collections: Users, Bookings, Complaints, Products, and Distributors.
+        \item Mongoose ODM (Object Data Modeling) is used to define schemas, enforce data validation, and interact with the database using JavaScript.
+        \item Relationships between collections are modeled using ObjectId references (e.g., bookings and complaints reference the User collection).
+    \end{itemize}
+    \item \textbf{Security and Authentication:}
+    \begin{itemize}
+        \item JWT-based authentication ensures stateless, scalable session management.
+        \item bcrypt hashing protects user passwords from brute-force and dictionary attacks.
+        \item Role-based access control (RBAC) restricts administrative operations to users with the ``admin'' role.
+    \end{itemize}
+\end{enumerate}
+\textbf{Why MERN Stack for GasNova?}\\\\
+The MERN stack provides a unified JavaScript ecosystem for both frontend and backend development, reducing context switching and improving developer productivity. MongoDB's flexible document model accommodates the diverse data structures required by GasNova (users, bookings, complaints, products, distributors). React's component-based architecture enables a modular and maintainable UI, while Express.js and Node.js provide a lightweight and performant backend. This combination makes the MERN stack an ideal choice for building GasNova.
+
+\section{Project Pipeline}
+\begin{figure}[H]
+    \centering
+\begin{tikzpicture}[
+    node distance=1.6cm,
+    box/.style={rectangle, draw, rounded corners=8pt, fill=gray!25, minimum width=5cm, minimum height=1.2cm, text centered, font=\small\bfseries, text width=4.5cm},
+    startbox/.style={rectangle, draw, rounded corners=8pt, fill=gray!15, minimum width=4cm, minimum height=1.2cm, text centered, font=\small\bfseries},
+    arrow/.style={-{Stealth[length=3mm]}, very thick}
+]
+
+\node[startbox] (core) {Core Idea};
+\node[box, right of=core, xshift=4.5cm] (data) {Data Modeling \&\\ MongoDB Schema};
+\node[box, below of=data] (backend) {Backend Architecture:\\Express.js REST API};
+\node[box, below of=backend] (userdash) {User Dashboard Design:\\React.js Frontend};
+\node[box, below of=userdash] (admindash) {Admin Dashboard Design:\\Management Panels};
+\node[box, below of=admindash] (api) {API Integration};
+\node[box, below of=api] (test) {Test and Deployment};
+
+\draw[arrow] (core) -- (data);
+\draw[arrow] (data) -- (backend);
+\draw[arrow] (backend) -- (userdash);
+\draw[arrow] (userdash) -- (admindash);
+\draw[arrow] (admindash) -- (api);
+\draw[arrow] (api) -- (test);
+
+\end{tikzpicture}
+    \caption{Project Pipeline}
+    \label{fig:project_pipeline}
+\end{figure}
+
+ \section{Feasibility Analysis}
+ 
+ \subsection{Technical Feasibility}
+
+ Technical feasibility assesses whether a project can be successfully developed and implemented using the current available technology, skills, and resources. It involves evaluating the tools, technologies, and infrastructure required for the project, along with the team's technical expertise.\\\\
+ \noindent
+The technologies chosen for the GasNova project are highly feasible and align well with its requirements. The frontend is developed using React.js, a widely adopted JavaScript library that offers excellent performance through its Virtual DOM, a vast ecosystem of tools and libraries, and a large community for support and troubleshooting. For the backend, Express.js running on Node.js provides a lightweight and efficient framework for building RESTful APIs, with extensive middleware support for authentication, input validation, and error handling.\\\\
+\noindent
+The database layer uses MongoDB Atlas, a fully managed cloud database service that offers automatic scaling, built-in security, and global distribution. Mongoose ODM simplifies database interactions by providing schema validation, type casting, and query building capabilities. Authentication is implemented using industry-standard technologies: JWT for stateless token-based authentication and bcrypt for secure password hashing.\\\\
+\noindent
+All the technologies used in GasNova are open-source and freely available, with extensive documentation and community support. The development environment requires only Node.js (runtime), npm (package manager), and a modern web browser, making it accessible and easy to set up. Version control is managed through Git and GitHub, ensuring streamlined development and collaboration. This combination of technologies ensures a scalable, efficient, and maintainable application.
+
+ 
+ \subsection{Economical Feasibility}
+ Economic feasibility refers to the assessment of the financial aspects of a project to determine whether it is cost-effective and viable. It evaluates whether the benefits and potential returns of the project justify the costs associated with its development, deployment, and maintenance.\\\\
+ The economic feasibility of the GasNova project demonstrates that it is cost-effective and sustainable. Development costs are minimized by utilizing entirely free and open-source technologies: React.js for the frontend, Express.js and Node.js for the backend, and MongoDB Atlas (free tier) for the database. The free tier of MongoDB Atlas provides 512 MB of storage and shared cluster access, which is sufficient for development and small-scale deployment. No licensing fees are required for any component of the technology stack.\\\\
+ \noindent
+ Hosting costs can be further minimized by deploying the application on free-tier platforms such as Render, Vercel, or Railway for the backend, and Vercel or Netlify for the frontend. Domain registration and SSL certificates can be obtained at minimal or no cost through services like Let's Encrypt. Ongoing maintenance costs are low, as updates primarily involve dependency updates and content modifications. This makes GasNova a highly economical solution suitable for both educational and small-scale commercial purposes.
+
+
+ 
+ \subsection{Operational Feasibility}
+ Operational feasibility evaluates whether the project aligns with operational requirements and whether it can be smoothly integrated into existing processes.\\\\
+ The operational feasibility of the GasNova project demonstrates that the system can effectively perform all required functions. The application provides an intuitive and user-friendly interface through its React-based frontend, enabling customers to easily navigate through booking, tracking, complaint registration, and distributor lookup functionalities. The responsive design ensures consistent performance across different devices and screen sizes.\\\\
+\noindent
+The backend API is designed with clear RESTful endpoints that handle all business operations efficiently. Data validation is implemented at both the frontend and backend levels, ensuring data integrity and preventing invalid inputs. The JWT-based authentication system provides seamless and secure session management without the overhead of server-side session storage.\\\\
+\noindent
+The administrative panel provides comprehensive management capabilities for users, products, distributors, and complaints, enabling administrators to perform their duties efficiently. MongoDB Atlas's cloud-hosted infrastructure ensures high availability and automatic backups, reducing operational risks.\\\\
+\noindent
+Overall, GasNova demonstrates strong operational feasibility. Its modular architecture, secure authentication, and user-centric design enable efficient functionality and a smooth user experience. The system is adaptable for both individual consumers and commercial LPG distribution networks, reinforcing its potential to achieve its intended objectives.
+ \section{System Environment}
+ 
+ \subsection{Software Environment}
+ \textbf{Node.js:}
+ Node.js serves as the runtime environment for the GasNova backend. It enables server-side JavaScript execution using Chrome's V8 engine, providing an event-driven, non-blocking I/O model that is ideal for building scalable network applications. Node.js also includes npm (Node Package Manager), which provides access to over a million open-source packages for extending application functionality.\\\\
+ \textbf{Express.js:}
+ Express.js is the backend web framework used to build the RESTful API for GasNova. It provides a minimal yet powerful set of features for handling HTTP requests, defining routes, and applying middleware. Express.js simplifies the development of API endpoints for authentication, bookings, complaints, distributors, products, and users, enabling clean and organized server-side code.
+ \\\\
+ \textbf{React.js:}
+ React.js is the frontend JavaScript library used to build the GasNova user interface. It employs a component-based architecture that promotes code reusability and modularity. React Router handles client-side navigation, enabling seamless transitions between pages without full page reloads. The Context API manages global authentication state, ensuring consistent user experience across all pages.
+ \\\\
+ \textbf{MongoDB Atlas:}
+ MongoDB Atlas is the cloud-hosted NoSQL database used for persistent data storage in GasNova. It stores data in flexible, JSON-like documents organized into collections for Users, Bookings, Complaints, Products, and Distributors. Mongoose ODM provides schema definitions, data validation, and query building capabilities, ensuring structured and consistent data operations.\\\\
+ \textbf{Mongoose:}
+Mongoose is an Object Data Modeling (ODM) library for MongoDB and Node.js. It provides a schema-based solution to model application data, enforce validation rules, define relationships between collections using ObjectId references, and implement pre-save hooks (e.g., password hashing). In GasNova, Mongoose defines schemas for all five data collections.\\\\
+ \textbf{JWT (jsonwebtoken):}
+The jsonwebtoken library is used for generating and verifying JSON Web Tokens. It provides stateless authentication by encoding user identity and role information into a signed token that is sent to the client and verified on each subsequent request.\\\\
+ \textbf{bcryptjs:}
+bcryptjs is used for hashing user passwords before storing them in the database. It generates a random salt and applies multiple rounds of hashing to produce a secure hash, protecting against brute-force and rainbow table attacks.\\\\
+\textbf{Vite:}
+Vite is the build tool and development server used for the React frontend. It provides fast hot module replacement (HMR) during development and optimized production builds using Rollup. Vite's modern architecture significantly improves development speed compared to traditional bundlers.
+ 
+ \subsection{Hardware Environment}
+ \textbf{Processor (CPU):} Any modern processor (Intel Core i3 or equivalent)\\\\
+ \textbf{Memory (RAM):} 4 GB (8 GB recommended)\\\\
+ \textbf{Storage:} 500 MB free space for development and dependencies\\\\
+ \textbf{Operating System:} Windows 10/11, macOS, or Linux\\\\
+ \textbf{Network:} Stable internet connection for MongoDB Atlas access and API communication
+ \newpage
+ 
+ \section{Actors and roles}
+ The system involves two primary actors: User (Customer) and Admin (Administrator).\\\\
+\noindent
+\textbf{User (Customer):}
+\\\\
+ \textbf{Role:}
+ \begin{itemize}
+    \item Register a new account with name, username, email, and password
+    \item Log in using username and password to access the user dashboard
+    \item Browse and select available LPG products (domestic and commercial cylinders)
+    \item Manage delivery addresses (add, edit, set default, delete)
+    \item Place cylinder bookings with selected product, address, and delivery date
+    \item View booking history and track active bookings using reference ID
+    \item Register complaints with subject and description
+    \item View list of available LPG distributors and their contact information
+    \item View and manage personal profile information
+\end{itemize}
+\noindent
+\textbf{Admin (Administrator):}
+\\\\
+\textbf{Role:}
+\begin{itemize}
+    \item Log in using admin credentials to access the admin dashboard
+    \item View and manage all registered user accounts (view details, delete users)
+    \item Manage the LPG product catalog (add, edit, delete products; update prices and stock)
+    \item Manage the distributor network (add, edit, delete distributor records)
+    \item Review and resolve customer complaints (update status, provide resolutions)
+    \item Update booking statuses (Booked, Dispatched, Delivered, Cancelled)
+\end{itemize}
+ 
+ 
