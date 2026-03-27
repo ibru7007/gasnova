@@ -2,22 +2,39 @@
 
 \section{Minimum Software Requirements}
 \medskip
-\textbf{Operating System}: Windows 10/11
+\textbf{Operating System}: Windows 10/11, macOS, or Linux
 \\\\
-\textbf{File Extraction}: WinRAR or 7-Zip
+\textbf{Web Browser}: Google Chrome, Mozilla Firefox, Microsoft Edge, or Safari (latest versions)
+\\\\
+\textbf{Node.js}: Version 16.x or higher
+\\\\
+\textbf{npm}: Version 8.x or higher
+\\\\
+\textbf{MongoDB Atlas}: Cloud-hosted MongoDB instance (M0 Free Tier or above)
 
 \section{Minimum Hardware Requirements}
-\textbf{Processor}:  Intel Core i5 (or AMD equivalent) or higher for efficient game execution and compilation of code via the JDoodle API.
+\textbf{Processor}: Dual-core processor (Intel Core i3 or equivalent) or higher
 \\\\
-\textbf{RAM}: 8 GB (16 GB recommended for smoother performance)
+\textbf{RAM}: 4 GB minimum (8 GB recommended for running both frontend and backend simultaneously)
 \\\\
-\textbf{Graphics Card}:A dedicated GPU such as NVIDIA GTX 1050 or higher is recommended for rendering 3D maze environments smoothly.
+\textbf{Storage}: 500 MB free disk space for the application codebase and dependencies
 \\\\
-\textbf{Storage}: 500 MB free space
+\textbf{Display}: 1366x768 resolution or higher for optimal UI experience
 \\\\
-\textbf{Display}: A full HD (1920x1080) resolution screen for clear visuals and UI interaction.
-\\\\
-\textbf{Input Devices}: Keyboard and mouse for navigation, coding input, and game interaction.
-\\\\
-\textbf{Network Connectivity}: A stable internet connection to send and receive code execution results from the JDoodle API.
-\\\\
+\textbf{Network Connectivity}: A stable internet connection for accessing MongoDB Atlas cloud database and API communication
+
+\section{Installation Steps}
+\begin{enumerate}
+    \item Clone the project repository from GitHub
+    \item Navigate to the \texttt{backend/} directory and run \texttt{npm install} to install backend dependencies
+    \item Create a \texttt{.env} file in the backend directory with the following variables:
+    \begin{itemize}
+        \item \texttt{MONGO\_URI} --- MongoDB Atlas connection string
+        \item \texttt{JWT\_SECRET} --- Secret key for JWT token generation
+        \item \texttt{PORT} --- Backend server port (e.g., 5000)
+    \end{itemize}
+    \item Start the backend server using \texttt{npm start}
+    \item Navigate to the \texttt{frontend/} directory and run \texttt{npm install} to install frontend dependencies
+    \item Start the frontend development server using \texttt{npm run dev}
+    \item Access the application in a web browser at \texttt{http://localhost:5173}
+\end{enumerate}

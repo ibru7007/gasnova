@@ -32,7 +32,7 @@
 \usepackage[backend=biber,style=numeric]{biblatex}
 \addbibresource{references.bib} % Load the .bib file (ensure it's in the same directory)
 \setcounter{secnumdepth}{4}  % Enable numbering for subsubsubsections
-\setcounter{tocdepth}{0}  % Only show chapter headings in TOC
+\setcounter{tocdepth}{3}  % Show chapters, sections, subsections, and subsubsections in TOC
 % Modify chapter formattingz
 \titleformat{\chapter}[hang]{\bfseries\Large}{\thechapter\ :}{1em}{}  
 
@@ -54,6 +54,20 @@
 \renewcommand{\baselinestretch}{1.15}  % Adjust this value for desired spacing
 \selectfont  % Apply the line spacing change
 
+% Acknowledgement
+\include{acknowledgement}
+\newpage
+
+% Abstract
+\include{abstract}
+\newpage
+
+% List of Tables (Centering) - Uses Roman numerals
+\addcontentsline{toc}{chapter}{LIST OF TABLES} % Adds to TOC
+\renewcommand{\listtablename}{\hfill \LARGE \textbf{LIST OF TABLES} \hfill} % Center Title
+\listoftables
+\newpage
+
 % List of Figures (Centering) - Uses Roman numerals
 \addcontentsline{toc}{chapter}{LIST OF FIGURES} % Adds to TOC
 \renewcommand{\listfigurename}{\hfill \LARGE \textbf{LIST OF FIGURES} \hfill} % Center Title
@@ -70,7 +84,7 @@
 \newpage
 \pagestyle{fancy}
 \fancyhf{}  
-\fancyhead[R]{{Debug Defuse}}
+\fancyhead[R]{{GasNova}}
 
 % Footer with horizontal line
 \renewcommand{\footrulewidth}{0.4pt} % Thickness of the footer line
@@ -80,7 +94,7 @@
 % Remove headers on the first page
 \fancypagestyle{plain}{%
   \fancyhf{}
-  \fancyhead[R]{{Debug Defuse}}
+  \fancyhead[R]{{GasNova}}
   \renewcommand{\footrulewidth}{0.4pt} % Add line on first page
   \fancyfoot[L]{Department of Computer Applications, MACE}
   \fancyfoot[R]{\thepage}

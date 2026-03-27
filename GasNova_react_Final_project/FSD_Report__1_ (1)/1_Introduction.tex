@@ -1,4 +1,39 @@
 \chapter{INTRODUCTION}
 
-Intro of your project
+The rapid growth of digital services has transformed the way consumers interact with essential service providers. In the LPG (Liquefied Petroleum Gas) sector, traditional booking methods often involve manual processes such as phone calls, visiting distributors in person, or relying on paper-based records. These methods are time-consuming, prone to errors, and lack transparency for the end user. There is a growing need for a modern, digital platform that simplifies the gas cylinder booking process while providing real-time tracking and management capabilities.
+
+\section{Project Overview}
+GasNova is a full-stack web application designed to digitize and streamline the LPG gas cylinder booking process. Built using the MERN stack --- MongoDB, Express.js, React.js, and Node.js --- the application provides a comprehensive platform where customers can register, browse available LPG products, book cylinders, track delivery status, and file complaints. Administrators have a dedicated dashboard to manage users, products, distributors, bookings, and complaints efficiently.
+
+\section{Objectives}
+The primary objectives of the GasNova project are:
+\begin{itemize}
+    \item To develop a user-friendly web application for online LPG gas cylinder booking.
+    \item To implement role-based access control distinguishing between Customers and Administrators.
+    \item To provide real-time booking status tracking for customers.
+    \item To enable administrators to manage the complete lifecycle of bookings, products, distributors, and user accounts.
+    \item To implement a complaint management system for addressing customer grievances.
+    \item To ensure data security through JWT-based authentication and bcrypt password hashing.
+    \item To demonstrate the practical application of the MERN stack in building a real-world service management system.
+\end{itemize}
+
+\section{Scope}
+The scope of the GasNova system includes:
+\begin{itemize}
+    \item \textbf{Customer Module:} User registration, login, profile management, cylinder booking with date restrictions (within 4 days), booking history, booking status tracking, distributor browsing, and complaint submission.
+    \item \textbf{Admin Module:} Admin login, user management, product management (CRUD operations), distributor management (CRUD operations), booking status updates, and complaint management.
+    \item \textbf{Backend API:} RESTful API endpoints for authentication, bookings, products, distributors, complaints, and user management.
+    \item \textbf{Database:} MongoDB Atlas for cloud-hosted data storage with collections for users, bookings, products, distributors, and complaints.
+\end{itemize}
+
+\section{Technology Stack}
+The GasNova project utilizes the following technologies:
+\begin{itemize}
+    \item \textbf{Frontend:} React.js with Axios for HTTP communication
+    \item \textbf{Backend:} Node.js with Express.js framework
+    \item \textbf{Database:} MongoDB Atlas (NoSQL cloud database)
+    \item \textbf{Authentication:} JSON Web Tokens (JWT) with bcrypt password hashing
+    \item \textbf{Version Control:} Git and GitHub
+    \item \textbf{Development Tools:} Visual Studio Code, Postman (API testing), MongoDB Compass
+\end{itemize}
 

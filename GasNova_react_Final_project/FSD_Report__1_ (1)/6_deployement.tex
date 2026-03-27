@@ -1,2 +1,102 @@
 \chapter{DEPLOYMENT}
-paste the contents here
+Deployment is the process of making a software application available for use in a production or staging environment. For the GasNova LPG Gas Booking System, deployment involves setting up the backend server, the frontend application, and the database in a manner that ensures reliability, scalability, and accessibility for end users. Since GasNova is built using the MERN stack (MongoDB, Express.js, React, and Node.js), the deployment process encompasses configuring each layer of the stack and ensuring seamless communication between them.
+
+\section{Deployment Environment}
+The GasNova application is deployed using a combination of cloud-based services and local development environments. The key components of the deployment environment are as follows:
+
+\subsection{Backend Deployment}
+The backend of GasNova is built using \textbf{Node.js} with the \textbf{Express.js} framework. It serves as the RESTful API layer that handles all business logic, authentication, and data operations. The backend server is configured to run on a designated port and communicates with the MongoDB database for persistent data storage.\\\\
+\noindent
+Key deployment steps for the backend include:
+\begin{itemize}
+    \item Installing all required Node.js dependencies using \texttt{npm install}.
+    \item Configuring environment variables (such as the MongoDB connection string, JWT secret key, and server port) in a \texttt{.env} file.
+    \item Starting the backend server using \texttt{npm start} or \texttt{node server.js}.
+    \item Ensuring CORS (Cross-Origin Resource Sharing) is properly configured to allow requests from the frontend.
+\end{itemize}
+
+\subsection{Frontend Deployment}
+The frontend is developed using \textbf{React.js}, which provides a dynamic and responsive single-page application (SPA) experience. The frontend communicates with the backend via HTTP API calls using Axios.\\\\
+\noindent
+Key deployment steps for the frontend include:
+\begin{itemize}
+    \item Installing all required dependencies using \texttt{npm install}.
+    \item Configuring the API base URL to point to the deployed backend server.
+    \item Running the development server using \texttt{npm start} for testing purposes.
+    \item Building the production-ready bundle using \texttt{npm run build}, which generates optimized static files in the \texttt{build/} directory.
+    \item Serving the static build files using a web server such as Nginx, Apache, or a cloud hosting platform.
+\end{itemize}
+
+\subsection{Database Deployment}
+The application uses \textbf{MongoDB Atlas}, a fully managed cloud database service, for storing all application data including user information, booking records, complaints, distributor details, and product inventory.\\\\
+\noindent
+Key deployment steps for the database include:
+\begin{itemize}
+    \item Creating a MongoDB Atlas cluster and configuring network access (IP whitelisting).
+    \item Creating a database user with appropriate read/write permissions.
+    \item Obtaining the connection string and configuring it in the backend's \texttt{.env} file.
+    \item Ensuring proper indexing on frequently queried fields for optimal performance.
+\end{itemize}
+
+\section{Deployment Architecture}
+The deployment architecture of GasNova follows a three-tier client-server model:
+\begin{enumerate}
+    \item \textbf{Presentation Tier (Frontend):} The React.js application runs in the user's web browser and provides the user interface for interacting with the system. It sends HTTP requests to the backend API for all data operations.
+    \item \textbf{Application Tier (Backend):} The Node.js/Express.js server processes incoming API requests, applies business logic, handles authentication using JWT (JSON Web Tokens), and communicates with the database.
+    \item \textbf{Data Tier (Database):} MongoDB Atlas stores all persistent data in a NoSQL document-based format. Collections include users, bookings, complaints, distributors, and products.
+\end{enumerate}
+
+\section{Deployment Challenges and Solutions}
+During the deployment of the GasNova application, several challenges were encountered and resolved:
+
+\renewcommand{\arraystretch}{1.3}
+\begin{table}[H]
+    \centering
+    \small
+    \begin{tabular}{|c|p{4.5cm}|p{5.5cm}|}
+        \hline
+        \textbf{S.No} & \textbf{Challenge} & \textbf{Solution} \\
+        \hline
+        1 & CORS errors when frontend communicates with backend & Configured CORS middleware in Express.js to allow cross-origin requests from the frontend URL \\
+        \hline
+        2 & Environment variable management across environments & Used \texttt{.env} files with the \texttt{dotenv} package to manage configuration securely \\
+        \hline
+        3 & MongoDB Atlas connection timeouts & Whitelisted the server IP address and ensured stable network connectivity \\
+        \hline
+        4 & Frontend API base URL mismatch & Used environment-specific configuration to dynamically set the API base URL \\
+        \hline
+        5 & Deployment port conflicts & Configured separate ports for frontend and backend servers to avoid conflicts \\
+        \hline
+    \end{tabular}
+    \caption{Deployment Challenges and Solutions}
+    \label{tab:deployment_challenges}
+\end{table}
+
+\section{Security Considerations}
+The following security measures have been implemented during deployment:
+\begin{itemize}
+    \item \textbf{JWT Authentication:} All protected API endpoints require a valid JSON Web Token for access, ensuring only authenticated users can perform sensitive operations.
+    \item \textbf{Environment Variables:} Sensitive information such as database credentials, API keys, and JWT secrets are stored in environment variables and are never committed to version control.
+    \item \textbf{Input Validation:} Both frontend and backend perform input validation to prevent injection attacks and ensure data integrity.
+    \item \textbf{HTTPS:} The application is configured to use HTTPS in production to encrypt data in transit between the client and the server.
+    \item \textbf{Password Hashing:} User passwords are hashed using bcrypt before being stored in the database, ensuring that plaintext passwords are never persisted.
+\end{itemize}
+
+\section{System Requirements for Deployment}
+\subsection{Software Requirements}
+\begin{itemize}
+    \item \textbf{Node.js:} Version 16.x or higher
+    \item \textbf{npm:} Version 8.x or higher
+    \item \textbf{MongoDB Atlas:} Cloud-hosted MongoDB instance
+    \item \textbf{React.js:} Version 18.x
+    \item \textbf{Web Browser:} Google Chrome, Mozilla Firefox, Microsoft Edge, or Safari (latest versions)
+    \item \textbf{Operating System:} Windows 10/11, macOS, or Linux
+\end{itemize}
+
+\subsection{Hardware Requirements}
+\begin{itemize}
+    \item \textbf{Processor:} Dual-core processor or higher
+    \item \textbf{RAM:} 4 GB minimum (8 GB recommended)
+    \item \textbf{Storage:} 500 MB of free disk space for the application
+    \item \textbf{Network:} Stable internet connection for MongoDB Atlas and API communication
+\end{itemize}
